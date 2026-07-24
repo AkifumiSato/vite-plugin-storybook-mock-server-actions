@@ -195,9 +195,9 @@ describe("codegen", () => {
     // Arrange
     const code = [
       "export const api = {",
-      "  create: async () => { 'use server'; return 1; },",
+      `  create: async () => { "use server"; return 1; },`,
       "  formatLabel: (todo) => todo.title.toUpperCase(),",
-      "  async remove(id) { 'use server'; return 2; },",
+      `  async remove(id) { "use server"; return 2; },`,
       "};",
     ].join("\n");
     const targets = analyze(code, "mod.ts");
@@ -212,7 +212,7 @@ describe("codegen", () => {
   describe("known limitation: key reconstruction from target.name (see src/codegen.ts)", () => {
     test("drops everything up to the last literal dot when a string-literal method key itself contains a dot", () => {
       // Arrange
-      const code = `const api = { "a.b"() { 'use server'; return 1; } };`;
+      const code = `const api = { "a.b"() { "use server"; return 1; } };`;
       const targets = analyze(code, "mod.ts");
       // Act
       const { code: out } = codegen(code, targets);
@@ -225,7 +225,7 @@ describe("codegen", () => {
 
     test("falls back to an anonymous_N placeholder for a non-string-literal method key", () => {
       // Arrange
-      const code = `const api = { 5() { 'use server'; return 1; } };`;
+      const code = `const api = { 5() { "use server"; return 1; } };`;
       const targets = analyze(code, "mod.ts");
       // Act
       const { code: out } = codegen(code, targets);

@@ -2,7 +2,7 @@ import { describe, expect, test } from "vitest";
 import { analyze } from "../src/analyze";
 
 describe("analyze", () => {
-  test("returns an empty array when the source has no 'use server' string at all", () => {
+  test(`returns an empty array when the source has no "use server" string at all`, () => {
     // Arrange
     const code = `export function plain() { return 1; }`;
     // Act
@@ -22,7 +22,7 @@ describe("analyze", () => {
 
   describe("module-level directive", () => {
     const moduleCode = `
-'use server';
+"use server";
 export async function createTodo(formData) {
   return { ok: true };
 }
@@ -87,23 +87,23 @@ function notExported() {
     const inlineCode = `
 export const api = {
   create: async (formData) => {
-    'use server';
+    "use server";
     return { ok: true };
   },
   formatLabel: (todo) => todo.title.toUpperCase(),
   async remove(id) {
-    'use server';
+    "use server";
     return { ok: true };
   },
 };
 
 class Store {
   save = async (data) => {
-    'use server';
+    "use server";
     return true;
   };
   static async purge() {
-    'use server';
+    "use server";
     return true;
   }
   plainMethod() {
@@ -174,29 +174,29 @@ class Store {
 
   test("only replaces the function node's own range for objectPropertyValue targets", () => {
     // Arrange
-    const code = `export const api = { create: async () => { 'use server'; return 1; } };`;
+    const code = `export const api = { create: async () => { "use server"; return 1; } };`;
     // Act
     const [target] = analyze(code, "virtual.ts");
     // Assert
     expect(target).toBeDefined();
-    expect(code.slice(target!.start, target!.end)).toBe("async () => { 'use server'; return 1; }");
+    expect(code.slice(target!.start, target!.end)).toBe(`async () => { "use server"; return 1; }`);
   });
 
   test("replaces the whole property node for objectMethodShorthand targets", () => {
     // Arrange
-    const code = `export const api = { async create() { 'use server'; return 1; } };`;
+    const code = `export const api = { async create() { "use server"; return 1; } };`;
     // Act
     const [target] = analyze(code, "virtual.ts");
     // Assert
     expect(target).toBeDefined();
     expect(code.slice(target!.start, target!.end)).toBe(
-      "async create() { 'use server'; return 1; }",
+      `async create() { "use server"; return 1; }`,
     );
   });
 
   test("returns an empty array when the source fails to parse", () => {
     // Arrange
-    const code = `'use server';\nexport function broken( { return 1; }`;
+    const code = `"use server";\nexport function broken( { return 1; }`;
     // Act
     const targets = analyze(code, "virtual.ts");
     // Assert
@@ -205,7 +205,7 @@ class Store {
 
   test("does not treat a directive as leading when it is not the function body's first statement", () => {
     // Arrange
-    const code = `export const api = { create: async () => { doSomething(); 'use server'; return 1; } };`;
+    const code = `export const api = { create: async () => { doSomething(); "use server"; return 1; } };`;
     // Act
     const targets = analyze(code, "virtual.ts");
     // Assert
@@ -214,7 +214,7 @@ class Store {
 
   test("does not detect a directive-like string in an expression-bodied arrow function", () => {
     // Arrange
-    const code = `export const create = () => 'use server';`;
+    const code = `export const create = () => "use server";`;
     // Act
     const targets = analyze(code, "virtual.ts");
     // Assert
@@ -226,7 +226,7 @@ class Store {
     const code = `
 export function outer() {
   const inner = async () => {
-    'use server';
+    "use server";
     return 1;
   };
   return inner;
@@ -241,9 +241,9 @@ export function outer() {
   test("dedupes a function that is both covered by a module-level directive and carries its own redundant inline directive", () => {
     // Arrange
     const code = `
-'use server';
+"use server";
 export async function createTodo() {
-  'use server';
+  "use server";
   return 1;
 }
 `;
@@ -256,7 +256,7 @@ export async function createTodo() {
 
   test("detects a function-level directive on a plain exported function declaration without a module-level directive", () => {
     // Arrange
-    const code = `export async function createTodo(formData) {\n  'use server';\n  return 1;\n}\n\nfunction helper() {\n  return 2;\n}`;
+    const code = `export async function createTodo(formData) {\n  "use server";\n  return 1;\n}\n\nfunction helper() {\n  return 2;\n}`;
     // Act
     const targets = analyze(code, "actions/todo.ts");
     // Assert
@@ -266,7 +266,7 @@ export async function createTodo() {
 
   test("detects a function-level directive on a non-exported function declaration", () => {
     // Arrange
-    const code = `async function createTodo(formData) {\n  'use server';\n  return 1;\n}`;
+    const code = `async function createTodo(formData) {\n  "use server";\n  return 1;\n}`;
     // Act
     const targets = analyze(code, "actions/todo.ts");
     // Assert
@@ -276,7 +276,7 @@ export async function createTodo() {
 
   test("detects a function-level directive on a default export even without a module-level directive", () => {
     // Arrange
-    const code = `export default async function() {\n  'use server';\n  return 1;\n}`;
+    const code = `export default async function() {\n  "use server";\n  return 1;\n}`;
     // Act
     const targets = analyze(code, "virtual.ts");
     // Assert
@@ -288,7 +288,7 @@ export async function createTodo() {
 
   test("marks a static class field (PropertyDefinition) as isStatic and only replaces its initializer", () => {
     // Arrange
-    const code = `class Store {\n  static save = async () => {\n    'use server';\n    return 1;\n  };\n}`;
+    const code = `class Store {\n  static save = async () => {\n    "use server";\n    return 1;\n  };\n}`;
     // Act
     const targets = analyze(code, "virtual.ts");
     // Assert

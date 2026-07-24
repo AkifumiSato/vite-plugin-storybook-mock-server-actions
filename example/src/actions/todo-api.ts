@@ -4,7 +4,7 @@ export interface Todo {
 }
 
 /**
- * Only `api.create` is a Server Action ('use server' is declared inside its
+ * Only `api.create` is a Server Action ("use server" is declared inside its
  * own body). `api.formatLabel` is a plain function and is left untouched by
  * the plugin — this file exercises the "partial object" pattern.
  */

@@ -18,28 +18,28 @@ Next.js Server Actions rely on Next.js's own bundler transform and server runtim
 
 ## Supported patterns
 
-- **Module-level directive**: `'use server'` at the top of a file. Every exported function in the file is treated as a Server Action.
-- **Function-level (inline) directive**: `'use server'` at the top of an individual function body, with no module-level directive required. This works on a standalone function declaration/expression just as well as on a property/method of an object or a field/method of a class — so a single directive-bearing function among otherwise-plain exports (e.g. only `api.create` is a Server Action, while `api.formatLabel` stays a regular function) is detected correctly either way.
+- **Module-level directive**: `"use server"` at the top of a file. Every exported function in the file is treated as a Server Action.
+- **Function-level (inline) directive**: `"use server"` at the top of an individual function body, with no module-level directive required. This works on a standalone function declaration/expression just as well as on a property/method of an object or a field/method of a class — so a single directive-bearing function among otherwise-plain exports (e.g. only `api.create` is a Server Action, while `api.formatLabel` stays a regular function) is detected correctly either way.
 
 ```ts
 // actions/todo.ts (module-level — every export in the file is a Server Action)
 "use server";
 export async function createTodo(formData: FormData) {
-  /* real DB access */
+  /* real server-side work */
 }
 
 // actions/delete-todo.ts (function-level, no module-level directive — only this
 // function is a Server Action)
 export async function deleteTodo(id: string) {
   "use server";
-  /* real DB access */
+  /* real server-side work */
 }
 
 // actions/api.ts (function-level, only part of the object is a Server Action)
 export const api = {
   create: async (formData: FormData) => {
     "use server";
-    /* real DB access */
+    /* real server-side work */
   },
   formatLabel: (todo: Todo) => todo.title.toUpperCase(), // regular function, left untouched
 };
@@ -145,7 +145,7 @@ pnpm --filter example storybook
 ## Known limitations
 
 - Re-exports of the form `export { x } from './y'` are not supported.
-- The function-level directive is only recognized on functions with a `BlockStatement` body (a single-expression arrow function like `() => 'use server'` can't hold a directive in its body, matching Next.js's own constraint).
+- The function-level directive is only recognized on functions with a `BlockStatement` body (a single-expression arrow function like `() => "use server"` can't hold a directive in its body, matching Next.js's own constraint).
 - `parameters.serverFunctions` is designed around passing a `Map` of functions directly. If you rely on story serialization (e.g. Storybook's composed stories feature), be aware that functions cannot be serialized.
 - `oxc-parser` depends on a platform-specific native (napi) binary. This is normally resolved automatically via npm/pnpm optionalDependencies for your OS/architecture, but it may not work in unsupported runtime environments.
 

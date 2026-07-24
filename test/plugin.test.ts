@@ -18,7 +18,7 @@ describe("storybookMockServerFunctions plugin", () => {
     expect(plugin.enforce).toBe("pre");
   });
 
-  test("leaves files without 'use server' untouched", async () => {
+  test(`leaves files without "use server" untouched`, async () => {
     // Arrange
     const code = `export function plain() { return 1; }`;
     // Act
@@ -33,7 +33,7 @@ describe("storybookMockServerFunctions plugin", () => {
 
   test("leaves excluded files untouched even if they contain the directive", async () => {
     // Arrange
-    const code = `'use server';\nexport async function createTodo() { return 1; }`;
+    const code = `"use server";\nexport async function createTodo() { return 1; }`;
     // Act
     const result = await callTransform(
       storybookMockServerFunctions(),
@@ -44,9 +44,9 @@ describe("storybookMockServerFunctions plugin", () => {
     expect(result).toBeUndefined();
   });
 
-  test("transforms a module-level 'use server' file into mock exports", async () => {
+  test(`transforms a module-level "use server" file into mock exports`, async () => {
     // Arrange
-    const code = `'use server';\nexport async function createTodo(formData) { return { ok: true }; }`;
+    const code = `"use server";\nexport async function createTodo(formData) { return { ok: true }; }`;
     // Act
     const result = await callTransform(
       storybookMockServerFunctions(),
@@ -66,7 +66,7 @@ describe("storybookMockServerFunctions plugin", () => {
     // Arrange
     const code = [
       "export const api = {",
-      "  create: async () => { 'use server'; return 1; },",
+      `  create: async () => { "use server"; return 1; },`,
       "  formatLabel: (todo) => todo.title.toUpperCase(),",
       "};",
     ].join("\n");
@@ -85,7 +85,7 @@ describe("storybookMockServerFunctions plugin", () => {
 
   test("respects custom include/exclude filters", async () => {
     // Arrange
-    const code = `'use server';\nexport async function createTodo() { return 1; }`;
+    const code = `"use server";\nexport async function createTodo() { return 1; }`;
     const plugin = storybookMockServerFunctions({ include: [/\.actions\.ts$/] });
     // Act
     const excludedResult = await callTransform(plugin, code, "/project/src/todo.ts");
@@ -97,7 +97,7 @@ describe("storybookMockServerFunctions plugin", () => {
 
   test("leaves a file that mentions the directive but fails to parse untouched, instead of throwing", async () => {
     // Arrange
-    const code = `'use server';\nexport function broken( { return 1; }`;
+    const code = `"use server";\nexport function broken( { return 1; }`;
     // Act
     const result = await callTransform(
       storybookMockServerFunctions(),

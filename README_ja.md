@@ -18,28 +18,28 @@ Next.jsのServer ActionsはNext.js独自のバンドラ変換とサーバーラ�
 
 ## サポートするパターン
 
-- **モジュール単位のディレクティブ**: ファイル先頭の`'use server'`。ファイル内のexportされた関数すべてがServer Actionとして扱われます。
-- **関数単位（inline）のディレクティブ**: 個々の関数本体先頭の`'use server'`。モジュール単位のディレクティブは不要です。単独の関数宣言/関数式だけでなく、オブジェクトのプロパティ/メソッドやクラスのフィールド/メソッドに対しても同様に機能します。そのため「exportのうち1つだけがServer Action」というパターン（例: `api.create`だけがServer Actionで、`api.formatLabel`は通常関数のまま）も正しく検出されます。
+- **モジュール単位のディレクティブ**: ファイル先頭の`"use server"`。ファイル内のexportされた関数すべてがServer Actionとして扱われます。
+- **関数単位（inline）のディレクティブ**: 個々の関数本体先頭の`"use server"`。モジュール単位のディレクティブは不要です。単独の関数宣言/関数式だけでなく、オブジェクトのプロパティ/メソッドやクラスのフィールド/メソッドに対しても同様に機能します。そのため「exportのうち1つだけがServer Action」というパターン（例: `api.create`だけがServer Actionで、`api.formatLabel`は通常関数のまま）も正しく検出されます。
 
 ```ts
 // actions/todo.ts（モジュール単位 — ファイル内のexportすべてがServer Action）
 "use server";
 export async function createTodo(formData: FormData) {
-  /* 実際のDBアクセス */
+  /* 実際のサーバー側処理 */
 }
 
 // actions/delete-todo.ts（関数単位、モジュール単位のディレクティブなし
 // — この関数だけがServer Action）
 export async function deleteTodo(id: string) {
   "use server";
-  /* 実際のDBアクセス */
+  /* 実際のサーバー側処理 */
 }
 
 // actions/api.ts（関数単位、オブジェクトの一部だけがServer Action）
 export const api = {
   create: async (formData: FormData) => {
     "use server";
-    /* 実際のDBアクセス */
+    /* 実際のサーバー側処理 */
   },
   formatLabel: (todo: Todo) => todo.title.toUpperCase(), // 通常の関数、変換されない
 };
@@ -145,7 +145,7 @@ pnpm --filter example storybook
 ## 既知の制約
 
 - `export { x } from './y'`形式のre-exportは未対応です。
-- 関数単位のディレクティブは、`BlockStatement`本体を持つ関数でのみ認識されます（`() => 'use server'`のような単一式アロー関数はbody内にディレクティブを持てないため対象外です。これはNext.js自体の制約と同様です）。
+- 関数単位のディレクティブは、`BlockStatement`本体を持つ関数でのみ認識されます（`() => "use server"`のような単一式アロー関数はbody内にディレクティブを持てないため対象外です。これはNext.js自体の制約と同様です）。
 - `parameters.serverFunctions`は関数そのものを値に持つ`Map`を渡す設計です。story側のシリアライズに依存する機能（Storybookのcomposed storiesなど）と組み合わせる場合、関数はシリアライズできない点に注意してください。
 - `oxc-parser`はプラットフォーム固有のネイティブ（napi）バイナリに依存します。通常はnpm/pnpmのoptionalDependenciesを通じてOS/アーキテクチャに応じたバイナリが自動解決されますが、対応外の実行環境では動作しない場合があります。
 

@@ -103,8 +103,8 @@ function findEnclosingBindingName(
 
 /**
  * Parses `code` and returns every function-like node that should be replaced with
- * a Storybook `fn()` mock: either because the whole module is `'use server'`, or
- * because the function itself carries an inline `'use server'` directive (e.g. a
+ * a Storybook `fn()` mock: either because the whole module is `"use server"`, or
+ * because the function itself carries an inline `"use server"` directive (e.g. a
  * single method inside an otherwise plain exported object).
  */
 export function analyze(code: string, moduleId: string): FunctionTarget[] {
@@ -132,7 +132,7 @@ export function analyze(code: string, moduleId: string): FunctionTarget[] {
     targets.push({ id: `${moduleId}#${target.name}`, ...target });
   };
 
-  // --- Pass 1: inline `'use server'` directives, anywhere in the module. ---
+  // --- Pass 1: inline `"use server"` directives, anywhere in the module. ---
   const ancestors: AncestorFrame[] = [];
   walk(program, {
     enter(node: AnyNode, parent: AnyNode) {
@@ -250,7 +250,7 @@ export function analyze(code: string, moduleId: string): FunctionTarget[] {
     },
   });
 
-  // --- Pass 2: whole-module `'use server'` — every top-level export is an action. ---
+  // --- Pass 2: whole-module `"use server"` — every top-level export is an action. ---
   if (moduleLevelDirective) {
     for (const stmt of program.body) {
       if (stmt.type === "ExportDefaultDeclaration" && isFunctionLike(stmt.declaration)) {
