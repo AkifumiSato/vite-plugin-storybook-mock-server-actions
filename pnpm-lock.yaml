@@ -51,6 +51,9 @@ importers:
 
   example:
     dependencies:
+      '@akfm/vite-plugin-storybook-mock-server-actions':
+        specifier: workspace:*
+        version: link:..
       next:
         specifier: 16.2.11
         version: 16.2.11(@babel/core@7.29.7)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
@@ -60,9 +63,6 @@ importers:
       react-dom:
         specifier: 19.2.8
         version: 19.2.8(react@19.2.8)
-      vite-plugin-storybook-mock-server-actions:
-        specifier: workspace:*
-        version: link:..
     devDependencies:
       '@storybook/addon-vitest':
         specifier: 10.5.3

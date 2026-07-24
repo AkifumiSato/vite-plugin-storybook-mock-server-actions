@@ -2,7 +2,7 @@ import MagicString from "magic-string";
 import type { ActionTarget } from "./analyze";
 
 const RUNTIME_HELPER = `import { fn } from 'storybook/test';
-import { registerServerActionMock } from 'vite-plugin-storybook-mock-server-actions/runtime';
+import { registerServerActionMock } from '@akfm/vite-plugin-storybook-mock-server-actions/runtime';
 function createServerActionMock(id) {
   const mock = fn(async () => undefined);
   mock.mockName(id);

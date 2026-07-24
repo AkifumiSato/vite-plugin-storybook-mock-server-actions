@@ -1,18 +1,37 @@
-# vite-plugin-storybook-mock-server-actions
+# @akfm/vite-plugin-storybook-mock-server-actions
+
+[![npm version](https://img.shields.io/npm/v/@akfm/vite-plugin-storybook-mock-server-actions.svg)](https://www.npmjs.com/package/@akfm/vite-plugin-storybook-mock-server-actions)
+[![license](https://img.shields.io/npm/l/@akfm/vite-plugin-storybook-mock-server-actions.svg)](#license)
+
+English | [日本語](./README_ja.md)
 
 A Vite plugin that lets Next.js App Router Server Actions (`"use server"`) run standalone inside Storybook.
 
 Next.js Server Actions rely on Next.js's own bundler transform and server runtime at execution time, so loading them as-is in Storybook (which is Vite-based) results in build or runtime errors. This plugin detects functions carrying a `"use server"` directive and replaces them with [`storybook/test`](https://storybook.js.org/docs/writing-tests/interaction-testing)'s `fn()`-based mock functions, so components that use Server Actions can be rendered and tested in Storybook without a real server.
 
+## Features
+
+- Detects both module-level and function-level `"use server"` directives — no need to restructure existing action files.
+- Replaces only the directive-bearing functions with `fn()` mocks; everything else in the file (including non-action exports) is left untouched.
+- Lets each story inject its own mock implementation via `parameters.serverActions`, with mocks automatically reset between stories.
+- Ships as a single Vite plugin + one decorator — no extra Storybook addon to install.
+
 ## Supported patterns
 
 - **Module-level directive**: `'use server'` at the top of a file. Every exported function in the file is treated as a Server Action.
-- **Function-level (inline) directive**: `'use server'` at the top of an individual function body. Only specific properties/methods of an object, or methods/fields of a class, can be Server Actions (e.g. only `api.create` is a Server Action, while `api.formatLabel` stays a regular function).
+- **Function-level (inline) directive**: `'use server'` at the top of an individual function body, with no module-level directive required. This works on a standalone function declaration/expression just as well as on a property/method of an object or a field/method of a class — so a single directive-bearing function among otherwise-plain exports (e.g. only `api.create` is a Server Action, while `api.formatLabel` stays a regular function) is detected correctly either way.
 
 ```ts
-// actions/todo.ts (module-level)
+// actions/todo.ts (module-level — every export in the file is a Server Action)
 "use server";
 export async function createTodo(formData: FormData) {
+  /* real DB access */
+}
+
+// actions/delete-todo.ts (function-level, no module-level directive — only this
+// function is a Server Action)
+export async function deleteTodo(id: string) {
+  "use server";
   /* real DB access */
 }
 
@@ -31,17 +50,27 @@ Either way, at Storybook build time these functions are replaced with mock funct
 ## Installation
 
 ```sh
-npm install -D vite-plugin-storybook-mock-server-actions
+npm install -D @akfm/vite-plugin-storybook-mock-server-actions
+```
+
+```sh
+pnpm add -D @akfm/vite-plugin-storybook-mock-server-actions
+```
+
+```sh
+yarn add -D @akfm/vite-plugin-storybook-mock-server-actions
 ```
 
 Requires `vite` and `storybook` as peer dependencies.
 
 ## Setup
 
+### 1. Register the plugin
+
 Add the plugin to `.storybook/main.ts`'s `viteFinal`.
 
 ```ts
-import { storybookMockServerActions } from "vite-plugin-storybook-mock-server-actions";
+import { storybookMockServerActions } from "@akfm/vite-plugin-storybook-mock-server-actions";
 
 const config = {
   framework: "@storybook/nextjs-vite",
@@ -56,10 +85,12 @@ const config = {
 export default config;
 ```
 
+### 2. Register the decorator
+
 Add the decorator to `.storybook/preview.ts`. This resets all mocks before every story runs.
 
 ```ts
-import { withServerActionMocks } from "vite-plugin-storybook-mock-server-actions/runtime";
+import { withServerActionMocks } from "@akfm/vite-plugin-storybook-mock-server-actions/runtime";
 
 const preview = {
   decorators: [withServerActionMocks],

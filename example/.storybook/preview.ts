@@ -1,5 +1,5 @@
 import type { Preview } from "@storybook/nextjs-vite";
-import { withServerActionMocks } from "vite-plugin-storybook-mock-server-actions/runtime";
+import { withServerActionMocks } from "@akfm/vite-plugin-storybook-mock-server-actions/runtime";
 
 const preview: Preview = {
   decorators: [withServerActionMocks],

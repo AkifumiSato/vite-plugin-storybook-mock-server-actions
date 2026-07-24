@@ -1,5 +1,5 @@
 import type { StorybookConfig } from "@storybook/nextjs-vite";
-import { storybookMockServerActions } from "vite-plugin-storybook-mock-server-actions";
+import { storybookMockServerActions } from "@akfm/vite-plugin-storybook-mock-server-actions";
 
 const config: StorybookConfig = {
   framework: "@storybook/nextjs-vite",

@@ -24,7 +24,7 @@ describe("codegen", () => {
     // Assert
     expect(out.indexOf("import { fn } from 'storybook/test';")).toBe(0);
     expect(out).toContain(
-      "import { registerServerActionMock } from 'vite-plugin-storybook-mock-server-actions/runtime';",
+      "import { registerServerActionMock } from '@akfm/vite-plugin-storybook-mock-server-actions/runtime';",
     );
     expect(out).toContain("function createServerActionMock(id)");
     expect(out).toContain("export function plain() {}");

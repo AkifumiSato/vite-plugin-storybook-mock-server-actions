@@ -10,10 +10,10 @@
     "test:storybook": "vitest run --project=storybook"
   },
   "dependencies": {
+    "@akfm/vite-plugin-storybook-mock-server-actions": "workspace:*",
     "next": "16.2.11",
     "react": "19.2.8",
-    "react-dom": "19.2.8",
-    "vite-plugin-storybook-mock-server-actions": "workspace:*"
+    "react-dom": "19.2.8"
   },
   "devDependencies": {
     "@storybook/addon-vitest": "10.5.3",
