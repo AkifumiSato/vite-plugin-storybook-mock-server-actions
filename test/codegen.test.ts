@@ -1,11 +1,11 @@
 import { describe, expect, test } from "vitest";
 import { analyze } from "../src/analyze";
-import type { ActionTarget, ActionTargetKind } from "../src/analyze";
+import type { FunctionTarget, FunctionTargetKind } from "../src/analyze";
 import { codegen } from "../src/codegen";
 
 function target(
-  overrides: Partial<ActionTarget> & { kind: ActionTargetKind; start: number; end: number },
-): ActionTarget {
+  overrides: Partial<FunctionTarget> & { kind: FunctionTargetKind; start: number; end: number },
+): FunctionTarget {
   return {
     id: "mod.ts#test",
     name: "test",
@@ -24,9 +24,9 @@ describe("codegen", () => {
     // Assert
     expect(out.indexOf("import { fn } from 'storybook/test';")).toBe(0);
     expect(out).toContain(
-      "import { registerServerActionMock } from '@akfm/vite-plugin-storybook-mock-server-actions/runtime';",
+      "import { registerServerFunctionMock } from '@akfm/vite-plugin-storybook-mock-server-functions/runtime';",
     );
-    expect(out).toContain("function createServerActionMock(id)");
+    expect(out).toContain("function createServerFunctionMock(id)");
     expect(out).toContain("export function plain() {}");
   });
 
@@ -53,7 +53,9 @@ describe("codegen", () => {
     // Act
     const { code: out } = codegen(code, [t]);
     // Assert
-    expect(out).toContain('export const createTodo = createServerActionMock("mod.ts#createTodo");');
+    expect(out).toContain(
+      'export const createTodo = createServerFunctionMock("mod.ts#createTodo");',
+    );
   });
 
   test("renders a non-exported declaration target without the export keyword", () => {
@@ -70,7 +72,7 @@ describe("codegen", () => {
     // Act
     const { code: out } = codegen(code, [t]);
     // Assert
-    expect(out).toContain('const createTodo = createServerActionMock("mod.ts#createTodo");');
+    expect(out).toContain('const createTodo = createServerFunctionMock("mod.ts#createTodo");');
     expect(out).not.toContain("export const");
   });
 
@@ -89,7 +91,7 @@ describe("codegen", () => {
     // Act
     const { code: out } = codegen(code, [t]);
     // Assert
-    expect(out).toContain('export default createServerActionMock("mod.ts#default")');
+    expect(out).toContain('export default createServerFunctionMock("mod.ts#default")');
   });
 
   test("renders a variableInit target, replacing only the right-hand side", () => {
@@ -107,7 +109,7 @@ describe("codegen", () => {
     // Act
     const { code: out } = codegen(code, [t]);
     // Assert
-    expect(out).toContain('const deleteTodo = createServerActionMock("mod.ts#deleteTodo");');
+    expect(out).toContain('const deleteTodo = createServerFunctionMock("mod.ts#deleteTodo");');
   });
 
   test("renders an objectPropertyValue target, replacing only the value", () => {
@@ -126,7 +128,7 @@ describe("codegen", () => {
     // Act
     const { code: out } = codegen(code, [t]);
     // Assert
-    expect(out).toContain('const api = { create: createServerActionMock("mod.ts#api.create") };');
+    expect(out).toContain('const api = { create: createServerFunctionMock("mod.ts#api.create") };');
   });
 
   test("renders an objectMethodShorthand target, converting the whole method into a key: mock property", () => {
@@ -145,7 +147,7 @@ describe("codegen", () => {
     // Act
     const { code: out } = codegen(code, [t]);
     // Assert
-    expect(out).toContain('const api = { create: createServerActionMock("mod.ts#api.create") };');
+    expect(out).toContain('const api = { create: createServerFunctionMock("mod.ts#api.create") };');
   });
 
   test("renders a non-static classMethod target as a class field, dropping the method syntax", () => {
@@ -165,7 +167,7 @@ describe("codegen", () => {
     // Act
     const { code: out } = codegen(code, [t]);
     // Assert
-    expect(out).toContain('save = createServerActionMock("mod.ts#Store.save");');
+    expect(out).toContain('save = createServerFunctionMock("mod.ts#Store.save");');
     expect(out).not.toContain("static save");
   });
 
@@ -186,7 +188,7 @@ describe("codegen", () => {
     // Act
     const { code: out } = codegen(code, [t]);
     // Assert
-    expect(out).toContain('static purge = createServerActionMock("mod.ts#Store.purge");');
+    expect(out).toContain('static purge = createServerFunctionMock("mod.ts#Store.purge");');
   });
 
   test("does not corrupt sibling ranges when multiple targets are replaced in the same file", () => {
@@ -202,8 +204,8 @@ describe("codegen", () => {
     // Act
     const { code: out } = codegen(code, targets);
     // Assert
-    expect(out).toContain("create: createServerActionMock(");
-    expect(out).toContain("remove: createServerActionMock(");
+    expect(out).toContain("create: createServerFunctionMock(");
+    expect(out).toContain("remove: createServerFunctionMock(");
     expect(out).toContain("formatLabel: (todo) => todo.title.toUpperCase(),");
   });
 
@@ -217,7 +219,7 @@ describe("codegen", () => {
       // Assert
       // The real source key is "a.b", but replacementFor() splits target.name on
       // ".", so only the text after the last dot survives.
-      expect(out).toContain("b: createServerActionMock(");
+      expect(out).toContain("b: createServerFunctionMock(");
       expect(out).not.toContain('"a.b"');
     });
 
@@ -228,7 +230,7 @@ describe("codegen", () => {
       // Act
       const { code: out } = codegen(code, targets);
       // Assert
-      expect(out).toContain("anonymous_0: createServerActionMock(");
+      expect(out).toContain("anonymous_0: createServerFunctionMock(");
     });
   });
 });

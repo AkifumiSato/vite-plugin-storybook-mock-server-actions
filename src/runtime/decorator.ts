@@ -1,13 +1,13 @@
 import type { DecoratorFunction } from "storybook/internal/csf";
 import {
-  applyServerActionOverrides,
-  resetServerActionMocks,
-  type ServerActionOverrides,
+  applyServerFunctionOverrides,
+  resetServerFunctionMocks,
+  type ServerFunctionOverrides,
 } from "./registry";
 
-export const withServerActionMocks: DecoratorFunction = (story, context) => {
-  resetServerActionMocks();
-  const parameters = context.parameters as { serverActions?: ServerActionOverrides };
-  applyServerActionOverrides(parameters.serverActions);
+export const withServerFunctionMocks: DecoratorFunction = (story, context) => {
+  resetServerFunctionMocks();
+  const parameters = context.parameters as { serverFunctions?: ServerFunctionOverrides };
+  applyServerFunctionOverrides(parameters.serverFunctions);
   return story();
 };

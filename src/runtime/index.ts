@@ -1,9 +1,9 @@
 export {
-  registerServerActionMock,
-  resetServerActionMocks,
-  applyServerActionOverrides,
-  type ServerActionMock,
-  type ServerActionImplementation,
-  type ServerActionOverrides,
+  registerServerFunctionMock,
+  resetServerFunctionMocks,
+  applyServerFunctionOverrides,
+  type ServerFunctionMock,
+  type ServerFunctionImplementation,
+  type ServerFunctionOverrides,
 } from "./registry";
-export { withServerActionMocks } from "./decorator";
+export { withServerFunctionMocks } from "./decorator";

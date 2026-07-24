@@ -1,7 +1,7 @@
 import { parseSync } from "oxc-parser";
 import { walk } from "estree-walker";
 
-export type ActionTargetKind =
+export type FunctionTargetKind =
   | "declaration"
   | "exportDefault"
   | "variableInit"
@@ -9,14 +9,14 @@ export type ActionTargetKind =
   | "objectMethodShorthand"
   | "classMethod";
 
-export interface ActionTarget {
+export interface FunctionTarget {
   /** Stable id used for the mock registry (`${moduleId}#${name}`). */
   id: string;
   /** Byte offset (inclusive) in the original source where the replacement starts. */
   start: number;
   /** Byte offset (exclusive) in the original source where the replacement ends. */
   end: number;
-  kind: ActionTargetKind;
+  kind: FunctionTargetKind;
   /** Export/property/method name, used both for the id and for codegen. */
   name: string;
   /** Only meaningful for `kind: "declaration"` — whether to re-emit the `export` keyword. */
@@ -107,7 +107,7 @@ function findEnclosingBindingName(
  * because the function itself carries an inline `'use server'` directive (e.g. a
  * single method inside an otherwise plain exported object).
  */
-export function analyze(code: string, moduleId: string): ActionTarget[] {
+export function analyze(code: string, moduleId: string): FunctionTarget[] {
   if (!mayContainUseServerDirective(code)) return [];
 
   let program: AnyNode;
@@ -120,13 +120,13 @@ export function analyze(code: string, moduleId: string): ActionTarget[] {
   }
 
   const moduleLevelDirective = hasLeadingDirective(program.body, USE_SERVER_DIRECTIVE);
-  const targets: ActionTarget[] = [];
+  const targets: FunctionTarget[] = [];
   const seenFunctionStarts = new Set<number>();
   let anonymousCounter = 0;
 
   const nextAnonymousId = () => `anonymous_${anonymousCounter++}`;
 
-  const pushTarget = (target: Omit<ActionTarget, "id"> & { functionStart: number }) => {
+  const pushTarget = (target: Omit<FunctionTarget, "id"> & { functionStart: number }) => {
     if (seenFunctionStarts.has(target.functionStart)) return;
     seenFunctionStarts.add(target.functionStart);
     targets.push({ id: `${moduleId}#${target.name}`, ...target });

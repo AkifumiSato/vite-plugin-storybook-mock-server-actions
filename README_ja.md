@@ -1,7 +1,7 @@
-# @akfm/vite-plugin-storybook-mock-server-actions
+# @akfm/vite-plugin-storybook-mock-server-functions
 
-[![npm version](https://img.shields.io/npm/v/@akfm/vite-plugin-storybook-mock-server-actions.svg)](https://www.npmjs.com/package/@akfm/vite-plugin-storybook-mock-server-actions)
-[![license](https://img.shields.io/npm/l/@akfm/vite-plugin-storybook-mock-server-actions.svg)](#license)
+[![npm version](https://img.shields.io/npm/v/@akfm/vite-plugin-storybook-mock-server-functions.svg)](https://www.npmjs.com/package/@akfm/vite-plugin-storybook-mock-server-functions)
+[![license](https://img.shields.io/npm/l/@akfm/vite-plugin-storybook-mock-server-functions.svg)](#license)
 
 [English](./README.md) | 日本語
 
@@ -13,7 +13,7 @@ Next.jsのServer ActionsはNext.js独自のバンドラ変換とサーバーラ�
 
 - モジュール単位・関数単位の両方の`"use server"`ディレクティブを検出します。既存のaction実装を作り直す必要はありません。
 - ディレクティブを持つ関数だけを置き換えます。ファイル内のその他の部分（Server Actionでないexportを含む）はそのまま残ります。
-- `parameters.serverActions`経由でstoryごとにモック実装を注入できます。モックはstory間で自動的にリセットされます。
+- `parameters.serverFunctions`経由でstoryごとにモック実装を注入できます。モックはstory間で自動的にリセットされます。
 - Vite plugin本体とdecorator1つだけで完結します。追加のStorybook addonは不要です。
 
 ## サポートするパターン
@@ -50,15 +50,15 @@ export const api = {
 ## インストール
 
 ```sh
-npm install -D @akfm/vite-plugin-storybook-mock-server-actions
+npm install -D @akfm/vite-plugin-storybook-mock-server-functions
 ```
 
 ```sh
-pnpm add -D @akfm/vite-plugin-storybook-mock-server-actions
+pnpm add -D @akfm/vite-plugin-storybook-mock-server-functions
 ```
 
 ```sh
-yarn add -D @akfm/vite-plugin-storybook-mock-server-actions
+yarn add -D @akfm/vite-plugin-storybook-mock-server-functions
 ```
 
 `vite`と`storybook`をpeer dependencyとして必要とします。
@@ -70,14 +70,14 @@ yarn add -D @akfm/vite-plugin-storybook-mock-server-actions
 `.storybook/main.ts`の`viteFinal`にpluginを追加します。
 
 ```ts
-import { storybookMockServerActions } from "@akfm/vite-plugin-storybook-mock-server-actions";
+import { storybookMockServerFunctions } from "@akfm/vite-plugin-storybook-mock-server-functions";
 
 const config = {
   framework: "@storybook/nextjs-vite",
   // ...
   viteFinal: async (viteConfig) => {
     viteConfig.plugins ??= [];
-    viteConfig.plugins.push(storybookMockServerActions());
+    viteConfig.plugins.push(storybookMockServerFunctions());
     return viteConfig;
   },
 };
@@ -90,10 +90,10 @@ export default config;
 `.storybook/preview.ts`にdecoratorを追加します。これにより、各story実行前に全モックがリセットされます。
 
 ```ts
-import { withServerActionMocks } from "@akfm/vite-plugin-storybook-mock-server-actions/runtime";
+import { withServerFunctionMocks } from "@akfm/vite-plugin-storybook-mock-server-functions/runtime";
 
 const preview = {
-  decorators: [withServerActionMocks],
+  decorators: [withServerFunctionMocks],
 };
 
 export default preview;
@@ -101,7 +101,7 @@ export default preview;
 
 ## storyからモック実装を注入する
 
-`parameters.serverActions`に`Map<モック関数, 実装関数>`を渡すことで、story単位で任意の戻り値や挙動を注入できます。Viteのモジュールグラフはシングルトンなので、storyがimportする関数はplugin側が生成したモック関数そのものであり、そのままMapのキーとして使えます。
+`parameters.serverFunctions`に`Map<モック関数, 実装関数>`を渡すことで、story単位で任意の戻り値や挙動を注入できます。Viteのモジュールグラフはシングルトンなので、storyがimportする関数はplugin側が生成したモック関数そのものであり、そのままMapのキーとして使えます。
 
 ```tsx
 import { createTodo } from "../actions/todo";
@@ -109,7 +109,7 @@ import { api } from "../actions/api";
 
 export const Success: Story = {
   parameters: {
-    serverActions: new Map([
+    serverFunctions: new Map([
       [createTodo, async () => ({ ok: true, id: "1" })],
       [api.create, async () => ({ ok: true })],
     ]),
@@ -117,14 +117,14 @@ export const Success: Story = {
 };
 ```
 
-`parameters.serverActions`を指定しない場合、各モックのデフォルト実装は`async () => undefined`になります。
+`parameters.serverFunctions`を指定しない場合、各モックのデフォルト実装は`async () => undefined`になります。
 
 `api.formatLabel`のようなServer Actionでない関数は変換されず、元の実装のままimportして使用できます。
 
 ## Options
 
 ```ts
-storybookMockServerActions({
+storybookMockServerFunctions({
   include?: FilterPattern; // default: [/\.[jt]sx?$/]
   exclude?: FilterPattern; // default: [/node_modules/]
 })
@@ -146,7 +146,7 @@ pnpm --filter example storybook
 
 - `export { x } from './y'`形式のre-exportは未対応です。
 - 関数単位のディレクティブは、`BlockStatement`本体を持つ関数でのみ認識されます（`() => 'use server'`のような単一式アロー関数はbody内にディレクティブを持てないため対象外です。これはNext.js自体の制約と同様です）。
-- `parameters.serverActions`は関数そのものを値に持つ`Map`を渡す設計です。story側のシリアライズに依存する機能（Storybookのcomposed storiesなど）と組み合わせる場合、関数はシリアライズできない点に注意してください。
+- `parameters.serverFunctions`は関数そのものを値に持つ`Map`を渡す設計です。story側のシリアライズに依存する機能（Storybookのcomposed storiesなど）と組み合わせる場合、関数はシリアライズできない点に注意してください。
 - `oxc-parser`はプラットフォーム固有のネイティブ（napi）バイナリに依存します。通常はnpm/pnpmのoptionalDependenciesを通じてOS/アーキテクチャに応じたバイナリが自動解決されますが、対応外の実行環境では動作しない場合があります。
 
 ## License

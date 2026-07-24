@@ -1,5 +1,5 @@
 import type { StorybookConfig } from "@storybook/nextjs-vite";
-import { storybookMockServerActions } from "@akfm/vite-plugin-storybook-mock-server-actions";
+import { storybookMockServerFunctions } from "@akfm/vite-plugin-storybook-mock-server-functions";
 
 const config: StorybookConfig = {
   framework: "@storybook/nextjs-vite",
@@ -7,7 +7,7 @@ const config: StorybookConfig = {
   addons: ["@storybook/addon-vitest"],
   viteFinal: async (viteConfig) => {
     viteConfig.plugins ??= [];
-    viteConfig.plugins.push(storybookMockServerActions());
+    viteConfig.plugins.push(storybookMockServerFunctions());
     return viteConfig;
   },
 };

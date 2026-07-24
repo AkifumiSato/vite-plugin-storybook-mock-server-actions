@@ -1,8 +1,8 @@
 import type { Preview } from "@storybook/nextjs-vite";
-import { withServerActionMocks } from "@akfm/vite-plugin-storybook-mock-server-actions/runtime";
+import { withServerFunctionMocks } from "@akfm/vite-plugin-storybook-mock-server-functions/runtime";
 
 const preview: Preview = {
-  decorators: [withServerActionMocks],
+  decorators: [withServerFunctionMocks],
   parameters: {
     nextjs: {
       appDirectory: true,

@@ -1,7 +1,7 @@
-# @akfm/vite-plugin-storybook-mock-server-actions
+# @akfm/vite-plugin-storybook-mock-server-functions
 
-[![npm version](https://img.shields.io/npm/v/@akfm/vite-plugin-storybook-mock-server-actions.svg)](https://www.npmjs.com/package/@akfm/vite-plugin-storybook-mock-server-actions)
-[![license](https://img.shields.io/npm/l/@akfm/vite-plugin-storybook-mock-server-actions.svg)](#license)
+[![npm version](https://img.shields.io/npm/v/@akfm/vite-plugin-storybook-mock-server-functions.svg)](https://www.npmjs.com/package/@akfm/vite-plugin-storybook-mock-server-functions)
+[![license](https://img.shields.io/npm/l/@akfm/vite-plugin-storybook-mock-server-functions.svg)](#license)
 
 English | [日本語](./README_ja.md)
 
@@ -13,7 +13,7 @@ Next.js Server Actions rely on Next.js's own bundler transform and server runtim
 
 - Detects both module-level and function-level `"use server"` directives — no need to restructure existing action files.
 - Replaces only the directive-bearing functions with `fn()` mocks; everything else in the file (including non-action exports) is left untouched.
-- Lets each story inject its own mock implementation via `parameters.serverActions`, with mocks automatically reset between stories.
+- Lets each story inject its own mock implementation via `parameters.serverFunctions`, with mocks automatically reset between stories.
 - Ships as a single Vite plugin + one decorator — no extra Storybook addon to install.
 
 ## Supported patterns
@@ -50,15 +50,15 @@ Either way, at Storybook build time these functions are replaced with mock funct
 ## Installation
 
 ```sh
-npm install -D @akfm/vite-plugin-storybook-mock-server-actions
+npm install -D @akfm/vite-plugin-storybook-mock-server-functions
 ```
 
 ```sh
-pnpm add -D @akfm/vite-plugin-storybook-mock-server-actions
+pnpm add -D @akfm/vite-plugin-storybook-mock-server-functions
 ```
 
 ```sh
-yarn add -D @akfm/vite-plugin-storybook-mock-server-actions
+yarn add -D @akfm/vite-plugin-storybook-mock-server-functions
 ```
 
 Requires `vite` and `storybook` as peer dependencies.
@@ -70,14 +70,14 @@ Requires `vite` and `storybook` as peer dependencies.
 Add the plugin to `.storybook/main.ts`'s `viteFinal`.
 
 ```ts
-import { storybookMockServerActions } from "@akfm/vite-plugin-storybook-mock-server-actions";
+import { storybookMockServerFunctions } from "@akfm/vite-plugin-storybook-mock-server-functions";
 
 const config = {
   framework: "@storybook/nextjs-vite",
   // ...
   viteFinal: async (viteConfig) => {
     viteConfig.plugins ??= [];
-    viteConfig.plugins.push(storybookMockServerActions());
+    viteConfig.plugins.push(storybookMockServerFunctions());
     return viteConfig;
   },
 };
@@ -90,10 +90,10 @@ export default config;
 Add the decorator to `.storybook/preview.ts`. This resets all mocks before every story runs.
 
 ```ts
-import { withServerActionMocks } from "@akfm/vite-plugin-storybook-mock-server-actions/runtime";
+import { withServerFunctionMocks } from "@akfm/vite-plugin-storybook-mock-server-functions/runtime";
 
 const preview = {
-  decorators: [withServerActionMocks],
+  decorators: [withServerFunctionMocks],
 };
 
 export default preview;
@@ -101,7 +101,7 @@ export default preview;
 
 ## Injecting mock implementations from a story
 
-Pass a `Map<mock function, implementation function>` via `parameters.serverActions` to inject any return value or behavior on a per-story basis. Since Vite's module graph is a singleton, the functions a story imports are the exact mock functions the plugin generated, so they can be used directly as Map keys.
+Pass a `Map<mock function, implementation function>` via `parameters.serverFunctions` to inject any return value or behavior on a per-story basis. Since Vite's module graph is a singleton, the functions a story imports are the exact mock functions the plugin generated, so they can be used directly as Map keys.
 
 ```tsx
 import { createTodo } from "../actions/todo";
@@ -109,7 +109,7 @@ import { api } from "../actions/api";
 
 export const Success: Story = {
   parameters: {
-    serverActions: new Map([
+    serverFunctions: new Map([
       [createTodo, async () => ({ ok: true, id: "1" })],
       [api.create, async () => ({ ok: true })],
     ]),
@@ -117,14 +117,14 @@ export const Success: Story = {
 };
 ```
 
-If `parameters.serverActions` is not set, each mock defaults to `async () => undefined`.
+If `parameters.serverFunctions` is not set, each mock defaults to `async () => undefined`.
 
 Non-Server-Action functions like `api.formatLabel` are left untransformed and can be imported and used with their original implementation.
 
 ## Options
 
 ```ts
-storybookMockServerActions({
+storybookMockServerFunctions({
   include?: FilterPattern; // default: [/\.[jt]sx?$/]
   exclude?: FilterPattern; // default: [/node_modules/]
 })
@@ -146,7 +146,7 @@ pnpm --filter example storybook
 
 - Re-exports of the form `export { x } from './y'` are not supported.
 - The function-level directive is only recognized on functions with a `BlockStatement` body (a single-expression arrow function like `() => 'use server'` can't hold a directive in its body, matching Next.js's own constraint).
-- `parameters.serverActions` is designed around passing a `Map` of functions directly. If you rely on story serialization (e.g. Storybook's composed stories feature), be aware that functions cannot be serialized.
+- `parameters.serverFunctions` is designed around passing a `Map` of functions directly. If you rely on story serialization (e.g. Storybook's composed stories feature), be aware that functions cannot be serialized.
 - `oxc-parser` depends on a platform-specific native (napi) binary. This is normally resolved automatically via npm/pnpm optionalDependencies for your OS/architecture, but it may not work in unsupported runtime environments.
 
 ## License

@@ -23,7 +23,7 @@ export const Default = {} satisfies Story;
 
 export const Success = {
   parameters: {
-    serverActions: new Map([
+    serverFunctions: new Map([
       [createTodo, async () => ({ ok: true, id: "todo-1" })],
       [api.create, async () => ({ ok: true, id: "todo-1" })],
     ]),
@@ -39,7 +39,7 @@ export const Success = {
 
 export const Error = {
   parameters: {
-    serverActions: new Map([
+    serverFunctions: new Map([
       [createTodo, async () => ({ ok: false, error: "Title is required" })],
       [api.create, async () => ({ ok: false, error: "Title is required" })],
     ]),

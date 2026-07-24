@@ -1,3 +1,3 @@
-export { storybookMockServerActions } from "./plugin";
-export type { StorybookMockServerActionsOptions } from "./plugin";
-export type { ActionTarget, ActionTargetKind } from "./analyze";
+export { storybookMockServerFunctions } from "./plugin";
+export type { StorybookMockServerFunctionsOptions } from "./plugin";
+export type { FunctionTarget, FunctionTargetKind } from "./analyze";

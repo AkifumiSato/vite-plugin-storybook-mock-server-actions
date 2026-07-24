@@ -51,7 +51,7 @@ importers:
 
   example:
     dependencies:
-      '@akfm/vite-plugin-storybook-mock-server-actions':
+      '@akfm/vite-plugin-storybook-mock-server-functions':
         specifier: workspace:*
         version: link:..
       next:

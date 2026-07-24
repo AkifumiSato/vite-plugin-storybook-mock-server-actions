@@ -1,18 +1,18 @@
 import MagicString from "magic-string";
-import type { ActionTarget } from "./analyze";
+import type { FunctionTarget } from "./analyze";
 
 const RUNTIME_HELPER = `import { fn } from 'storybook/test';
-import { registerServerActionMock } from '@akfm/vite-plugin-storybook-mock-server-actions/runtime';
-function createServerActionMock(id) {
+import { registerServerFunctionMock } from '@akfm/vite-plugin-storybook-mock-server-functions/runtime';
+function createServerFunctionMock(id) {
   const mock = fn(async () => undefined);
   mock.mockName(id);
-  registerServerActionMock(id, mock);
+  registerServerFunctionMock(id, mock);
   return mock;
 }
 `;
 
-function replacementFor(target: ActionTarget): string {
-  const mockExpr = `createServerActionMock(${JSON.stringify(target.id)})`;
+function replacementFor(target: FunctionTarget): string {
+  const mockExpr = `createServerFunctionMock(${JSON.stringify(target.id)})`;
 
   switch (target.kind) {
     case "declaration":
@@ -51,7 +51,7 @@ export interface CodegenResult {
   map: ReturnType<MagicString["generateMap"]>;
 }
 
-export function codegen(code: string, targets: ActionTarget[]): CodegenResult {
+export function codegen(code: string, targets: FunctionTarget[]): CodegenResult {
   const s = new MagicString(code);
 
   for (const target of targets) {

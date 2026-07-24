@@ -7,75 +7,75 @@ async function freshRegistry() {
 }
 
 describe("runtime/registry", () => {
-  test("resetServerActionMocks reverts an overridden mock back to the implementation passed to fn(), not to undefined", async () => {
+  test("resetServerFunctionMocks reverts an overridden mock back to the implementation passed to fn(), not to undefined", async () => {
     // Arrange
-    const { registerServerActionMock, resetServerActionMocks } = await freshRegistry();
+    const { registerServerFunctionMock, resetServerFunctionMocks } = await freshRegistry();
     const mock = fn(async () => "original");
-    registerServerActionMock("mod.ts#action", mock);
+    registerServerFunctionMock("mod.ts#action", mock);
     mock.mockImplementation(async () => "overridden");
     await expect(mock()).resolves.toBe("overridden");
     // Act
-    resetServerActionMocks();
+    resetServerFunctionMocks();
     // Assert
     await expect(mock()).resolves.toBe("original");
   });
 
-  test("resetServerActionMocks clears call history", async () => {
+  test("resetServerFunctionMocks clears call history", async () => {
     // Arrange
-    const { registerServerActionMock, resetServerActionMocks } = await freshRegistry();
+    const { registerServerFunctionMock, resetServerFunctionMocks } = await freshRegistry();
     const mock = fn(async () => undefined);
-    registerServerActionMock("mod.ts#action", mock);
+    registerServerFunctionMock("mod.ts#action", mock);
     await mock();
     expect(mock).toHaveBeenCalledTimes(1);
     // Act
-    resetServerActionMocks();
+    resetServerFunctionMocks();
     // Assert
     expect(mock).toHaveBeenCalledTimes(0);
   });
 
-  test("resetServerActionMocks is a no-op when nothing is registered", async () => {
+  test("resetServerFunctionMocks is a no-op when nothing is registered", async () => {
     // Arrange
-    const { resetServerActionMocks } = await freshRegistry();
+    const { resetServerFunctionMocks } = await freshRegistry();
     // Act & Assert
-    expect(() => resetServerActionMocks()).not.toThrow();
+    expect(() => resetServerFunctionMocks()).not.toThrow();
   });
 
-  describe("applyServerActionOverrides", () => {
+  describe("applyServerFunctionOverrides", () => {
     test("applies overrides passed as a Map keyed by the mock function itself", async () => {
       // Arrange
-      const { applyServerActionOverrides } = await freshRegistry();
+      const { applyServerFunctionOverrides } = await freshRegistry();
       const mock = fn(async () => "default");
       // Act
-      applyServerActionOverrides(new Map([[mock, async () => "overridden"]]));
+      applyServerFunctionOverrides(new Map([[mock, async () => "overridden"]]));
       // Assert
       await expect(mock()).resolves.toBe("overridden");
     });
 
     test("applies overrides passed as a Record keyed by the registered id", async () => {
       // Arrange
-      const { registerServerActionMock, applyServerActionOverrides } = await freshRegistry();
+      const { registerServerFunctionMock, applyServerFunctionOverrides } = await freshRegistry();
       const mock = fn(async () => "default");
-      registerServerActionMock("mod.ts#action", mock);
+      registerServerFunctionMock("mod.ts#action", mock);
       // Act
-      applyServerActionOverrides({ "mod.ts#action": async () => "overridden" });
+      applyServerFunctionOverrides({ "mod.ts#action": async () => "overridden" });
       // Assert
       await expect(mock()).resolves.toBe("overridden");
     });
 
     test("silently ignores a Record override whose id was never registered", async () => {
       // Arrange
-      const { applyServerActionOverrides } = await freshRegistry();
+      const { applyServerFunctionOverrides } = await freshRegistry();
       // Act & Assert
-      expect(() => applyServerActionOverrides({ "unknown#id": async () => "x" })).not.toThrow();
+      expect(() => applyServerFunctionOverrides({ "unknown#id": async () => "x" })).not.toThrow();
     });
 
     test("is a no-op when called with undefined", async () => {
       // Arrange
-      const { registerServerActionMock, applyServerActionOverrides } = await freshRegistry();
+      const { registerServerFunctionMock, applyServerFunctionOverrides } = await freshRegistry();
       const mock = fn(async () => "default");
-      registerServerActionMock("mod.ts#action", mock);
+      registerServerFunctionMock("mod.ts#action", mock);
       // Act
-      applyServerActionOverrides(undefined);
+      applyServerFunctionOverrides(undefined);
       // Assert
       await expect(mock()).resolves.toBe("default");
     });

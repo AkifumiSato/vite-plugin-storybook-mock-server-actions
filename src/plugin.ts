@@ -5,7 +5,7 @@ import type { Plugin } from "vite";
 import { analyze, mayContainUseServerDirective } from "./analyze";
 import { codegen } from "./codegen";
 
-export interface StorybookMockServerActionsOptions {
+export interface StorybookMockServerFunctionsOptions {
   include?: FilterPattern;
   exclude?: FilterPattern;
 }
@@ -13,8 +13,8 @@ export interface StorybookMockServerActionsOptions {
 const DEFAULT_INCLUDE = [/\.[jt]sx?$/];
 const DEFAULT_EXCLUDE = [/node_modules/];
 
-export function storybookMockServerActions(
-  options: StorybookMockServerActionsOptions = {},
+export function storybookMockServerFunctions(
+  options: StorybookMockServerFunctionsOptions = {},
 ): Plugin {
   const filter = createFilter(
     options.include ?? DEFAULT_INCLUDE,
@@ -22,7 +22,7 @@ export function storybookMockServerActions(
   );
 
   return {
-    name: "storybook-mock-server-actions",
+    name: "storybook-mock-server-functions",
     enforce: "pre",
     transform(code, id) {
       if (!filter(id)) return;
