@@ -9,6 +9,22 @@ A Vite plugin that lets Next.js App Router Server Actions (`"use server"`) run s
 
 Next.js Server Actions rely on Next.js's own bundler transform and server runtime at execution time, so loading them as-is in Storybook (which is Vite-based) results in build or runtime errors. This plugin detects functions carrying a `"use server"` directive and replaces them with [`storybook/test`](https://storybook.js.org/docs/writing-tests/interaction-testing)'s `fn()`-based mock functions, so components that use Server Actions can be rendered and tested in Storybook without a real server.
 
+## Installation
+
+```sh
+npm install -D @akfm/vite-plugin-storybook-mock-server-functions
+```
+
+```sh
+pnpm add -D @akfm/vite-plugin-storybook-mock-server-functions
+```
+
+```sh
+yarn add -D @akfm/vite-plugin-storybook-mock-server-functions
+```
+
+Requires `vite` and `storybook` as peer dependencies.
+
 ## Features
 
 - Detects both module-level and function-level `"use server"` directives — no need to restructure existing action files.
@@ -46,22 +62,6 @@ export const api = {
 ```
 
 Either way, at Storybook build time these functions are replaced with mock functions created via `storybook/test`'s `fn()`.
-
-## Installation
-
-```sh
-npm install -D @akfm/vite-plugin-storybook-mock-server-functions
-```
-
-```sh
-pnpm add -D @akfm/vite-plugin-storybook-mock-server-functions
-```
-
-```sh
-yarn add -D @akfm/vite-plugin-storybook-mock-server-functions
-```
-
-Requires `vite` and `storybook` as peer dependencies.
 
 ## Setup
 

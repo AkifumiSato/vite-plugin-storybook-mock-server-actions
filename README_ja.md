@@ -9,6 +9,22 @@ Next.js App RouterのServer Actions（`"use server"`）を、Storybook上で単�
 
 Next.jsのServer ActionsはNext.js独自のバンドラ変換とサーバーランタイムに実行時点で依存しているため、Storybook（Viteベース）でそのまま読み込むとビルドエラーや実行時エラーになります。このpluginは`"use server"`ディレクティブを持つ関数を検出し、[`storybook/test`](https://storybook.js.org/docs/writing-tests/interaction-testing)の`fn()`ベースのモック関数に置き換えます。これにより、Server Actionsを使うコンポーネントを実サーバーなしでStorybook上にレンダリング・テストできます。
 
+## インストール
+
+```sh
+npm install -D @akfm/vite-plugin-storybook-mock-server-functions
+```
+
+```sh
+pnpm add -D @akfm/vite-plugin-storybook-mock-server-functions
+```
+
+```sh
+yarn add -D @akfm/vite-plugin-storybook-mock-server-functions
+```
+
+`vite`と`storybook`をpeer dependencyとして必要とします。
+
 ## Features
 
 - モジュール単位・関数単位の両方の`"use server"`ディレクティブを検出します。既存のaction実装を作り直す必要はありません。
@@ -46,22 +62,6 @@ export const api = {
 ```
 
 いずれのパターンでも、Storybookのビルド時にこれらの関数は`storybook/test`の`fn()`で生成されたモック関数に置き換えられます。
-
-## インストール
-
-```sh
-npm install -D @akfm/vite-plugin-storybook-mock-server-functions
-```
-
-```sh
-pnpm add -D @akfm/vite-plugin-storybook-mock-server-functions
-```
-
-```sh
-yarn add -D @akfm/vite-plugin-storybook-mock-server-functions
-```
-
-`vite`と`storybook`をpeer dependencyとして必要とします。
 
 ## セットアップ
 
