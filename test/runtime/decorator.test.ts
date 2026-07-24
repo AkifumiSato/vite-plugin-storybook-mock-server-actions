@@ -26,7 +26,10 @@ describe("withServerActionMocks", () => {
     registerServerActionMock("mod.ts#override-test", mock);
     const story = vi.fn(() => "rendered");
     // Act
-    withServerActionMocks(story as never, context({ serverActions: new Map([[mock, async () => "overridden"]]) }));
+    withServerActionMocks(
+      story as never,
+      context({ serverActions: new Map([[mock, async () => "overridden"]]) }),
+    );
     // Assert
     await expect(mock()).resolves.toBe("overridden");
   });

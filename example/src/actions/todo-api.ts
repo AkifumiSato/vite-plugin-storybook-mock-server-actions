@@ -10,10 +10,10 @@ export interface Todo {
  */
 export const api = {
   create: async (formData: FormData) => {
-    'use server';
-    const title = formData.get('title');
-    if (typeof title !== 'string' || title.trim() === '') {
-      return { ok: false as const, error: 'Title is required' };
+    "use server";
+    const title = formData.get("title");
+    if (typeof title !== "string" || title.trim() === "") {
+      return { ok: false as const, error: "Title is required" };
     }
     return { ok: true as const, id: crypto.randomUUID() };
   },

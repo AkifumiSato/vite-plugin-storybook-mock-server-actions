@@ -1,4 +1,4 @@
-'use server';
+"use server";
 
 export interface CreateTodoResult {
   ok: boolean;
@@ -7,9 +7,9 @@ export interface CreateTodoResult {
 }
 
 export async function createTodo(formData: FormData): Promise<CreateTodoResult> {
-  const title = formData.get('title');
-  if (typeof title !== 'string' || title.trim() === '') {
-    return { ok: false, error: 'Title is required' };
+  const title = formData.get("title");
+  if (typeof title !== "string" || title.trim() === "") {
+    return { ok: false, error: "Title is required" };
   }
 
   // In the real app this hits a database. Storybook never runs this body —
@@ -17,6 +17,6 @@ export async function createTodo(formData: FormData): Promise<CreateTodoResult> 
   return { ok: true, id: crypto.randomUUID() };
 }
 
-export async function deleteTodo(id: string): Promise<{ ok: boolean }> {
+export async function deleteTodo(_id: string): Promise<{ ok: boolean }> {
   return { ok: true };
 }

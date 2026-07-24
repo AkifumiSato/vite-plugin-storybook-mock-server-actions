@@ -189,7 +189,9 @@ class Store {
     const [target] = analyze(code, "virtual.ts");
     // Assert
     expect(target).toBeDefined();
-    expect(code.slice(target!.start, target!.end)).toBe("async create() { 'use server'; return 1; }");
+    expect(code.slice(target!.start, target!.end)).toBe(
+      "async create() { 'use server'; return 1; }",
+    );
   });
 
   test("returns an empty array when the source fails to parse", () => {

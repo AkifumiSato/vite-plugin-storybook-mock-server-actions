@@ -13,8 +13,13 @@ export interface StorybookMockServerActionsOptions {
 const DEFAULT_INCLUDE = [/\.[jt]sx?$/];
 const DEFAULT_EXCLUDE = [/node_modules/];
 
-export function storybookMockServerActions(options: StorybookMockServerActionsOptions = {}): Plugin {
-  const filter = createFilter(options.include ?? DEFAULT_INCLUDE, options.exclude ?? DEFAULT_EXCLUDE);
+export function storybookMockServerActions(
+  options: StorybookMockServerActionsOptions = {},
+): Plugin {
+  const filter = createFilter(
+    options.include ?? DEFAULT_INCLUDE,
+    options.exclude ?? DEFAULT_EXCLUDE,
+  );
 
   return {
     name: "storybook-mock-server-actions",

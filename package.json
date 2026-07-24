@@ -2,21 +2,23 @@
   "name": "vite-plugin-storybook-mock-server-actions",
   "version": "0.1.0",
   "description": "Vite plugin that replaces Next.js Server Actions (\"use server\") with Storybook fn() mocks",
-  "type": "module",
+  "keywords": [
+    "next.js",
+    "server-actions",
+    "storybook",
+    "vite-plugin"
+  ],
   "license": "MIT",
   "repository": {
     "type": "git",
     "url": "https://github.com/AkifumiSato/vite-plugin-storybook-mock-server-actions.git"
   },
-  "keywords": [
-    "vite-plugin",
-    "storybook",
-    "next.js",
-    "server-actions"
-  ],
   "files": [
     "dist"
   ],
+  "type": "module",
+  "main": "./dist/index.mjs",
+  "types": "./dist/index.d.mts",
   "exports": {
     ".": {
       "types": "./dist/index.d.mts",
@@ -27,18 +29,15 @@
       "import": "./dist/runtime/index.mjs"
     }
   },
-  "main": "./dist/index.mjs",
-  "types": "./dist/index.d.mts",
   "scripts": {
     "build": "tsdown",
     "dev": "tsdown --watch",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "test:watch": "vitest"
-  },
-  "peerDependencies": {
-    "vite": "^5.0.0 || ^6.0.0 || ^7.0.0 || ^8.0.0",
-    "storybook": "^9.0.0 || ^10.0.0"
+    "test:watch": "vitest",
+    "lint": "oxlint .",
+    "format": "oxfmt --write .",
+    "format:check": "oxfmt --check ."
   },
   "dependencies": {
     "@rollup/pluginutils": "5.4.0",
@@ -49,11 +48,17 @@
   "devDependencies": {
     "@types/estree": "1.0.9",
     "@types/node": "26.1.1",
+    "oxfmt": "0.60.0",
+    "oxlint": "1.75.0",
     "storybook": "10.5.3",
     "tsdown": "0.22.13",
     "typescript": "7.0.2",
     "vite": "8.1.5",
     "vitest": "4.1.10"
+  },
+  "peerDependencies": {
+    "storybook": "^9.0.0 || ^10.0.0",
+    "vite": "^5.0.0 || ^6.0.0 || ^7.0.0 || ^8.0.0"
   },
   "packageManager": "pnpm@10.34.1"
 }

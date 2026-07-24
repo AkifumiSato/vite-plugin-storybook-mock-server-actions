@@ -1,10 +1,10 @@
-import type { StorybookConfig } from '@storybook/nextjs-vite';
-import { storybookMockServerActions } from 'vite-plugin-storybook-mock-server-actions';
+import type { StorybookConfig } from "@storybook/nextjs-vite";
+import { storybookMockServerActions } from "vite-plugin-storybook-mock-server-actions";
 
 const config: StorybookConfig = {
-  framework: '@storybook/nextjs-vite',
-  stories: ['../src/**/*.stories.@(ts|tsx)'],
-  addons: ['@storybook/addon-vitest'],
+  framework: "@storybook/nextjs-vite",
+  stories: ["../src/**/*.stories.@(ts|tsx)"],
+  addons: ["@storybook/addon-vitest"],
   viteFinal: async (viteConfig) => {
     viteConfig.plugins ??= [];
     viteConfig.plugins.push(storybookMockServerActions());

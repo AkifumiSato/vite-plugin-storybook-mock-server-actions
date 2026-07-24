@@ -11,13 +11,15 @@ Next.js Server Actions rely on Next.js's own bundler transform and server runtim
 
 ```ts
 // actions/todo.ts (module-level)
-'use server';
-export async function createTodo(formData: FormData) { /* real DB access */ }
+"use server";
+export async function createTodo(formData: FormData) {
+  /* real DB access */
+}
 
 // actions/api.ts (function-level, only part of the object is a Server Action)
 export const api = {
   create: async (formData: FormData) => {
-    'use server';
+    "use server";
     /* real DB access */
   },
   formatLabel: (todo: Todo) => todo.title.toUpperCase(), // regular function, left untouched
@@ -39,10 +41,10 @@ Requires `vite` and `storybook` as peer dependencies.
 Add the plugin to `.storybook/main.ts`'s `viteFinal`.
 
 ```ts
-import { storybookMockServerActions } from 'vite-plugin-storybook-mock-server-actions';
+import { storybookMockServerActions } from "vite-plugin-storybook-mock-server-actions";
 
 const config = {
-  framework: '@storybook/nextjs-vite',
+  framework: "@storybook/nextjs-vite",
   // ...
   viteFinal: async (viteConfig) => {
     viteConfig.plugins ??= [];
@@ -57,7 +59,7 @@ export default config;
 Add the decorator to `.storybook/preview.ts`. This resets all mocks before every story runs.
 
 ```ts
-import { withServerActionMocks } from 'vite-plugin-storybook-mock-server-actions/runtime';
+import { withServerActionMocks } from "vite-plugin-storybook-mock-server-actions/runtime";
 
 const preview = {
   decorators: [withServerActionMocks],
@@ -71,13 +73,13 @@ export default preview;
 Pass a `Map<mock function, implementation function>` via `parameters.serverActions` to inject any return value or behavior on a per-story basis. Since Vite's module graph is a singleton, the functions a story imports are the exact mock functions the plugin generated, so they can be used directly as Map keys.
 
 ```tsx
-import { createTodo } from '../actions/todo';
-import { api } from '../actions/api';
+import { createTodo } from "../actions/todo";
+import { api } from "../actions/api";
 
 export const Success: Story = {
   parameters: {
     serverActions: new Map([
-      [createTodo, async () => ({ ok: true, id: '1' })],
+      [createTodo, async () => ({ ok: true, id: "1" })],
       [api.create, async () => ({ ok: true })],
     ]),
   },

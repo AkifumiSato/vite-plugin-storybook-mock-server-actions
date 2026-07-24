@@ -3,7 +3,9 @@ import type { Mock } from "storybook/test";
 type Procedure = (...args: never[]) => unknown;
 export type ServerActionMock = Mock<Procedure>;
 export type ServerActionImplementation = (...args: never[]) => unknown;
-export type ServerActionOverrides = Map<ServerActionMock, ServerActionImplementation> | Record<string, ServerActionImplementation>;
+export type ServerActionOverrides =
+  | Map<ServerActionMock, ServerActionImplementation>
+  | Record<string, ServerActionImplementation>;
 
 const registry = new Map<string, ServerActionMock>();
 

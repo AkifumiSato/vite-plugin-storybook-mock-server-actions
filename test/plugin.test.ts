@@ -31,7 +31,11 @@ describe("storybookMockServerActions plugin", () => {
     // Arrange
     const code = `'use server';\nexport async function createTodo() { return 1; }`;
     // Act
-    const result = await callTransform(storybookMockServerActions(), code, "/project/node_modules/pkg/actions.ts");
+    const result = await callTransform(
+      storybookMockServerActions(),
+      code,
+      "/project/node_modules/pkg/actions.ts",
+    );
     // Assert
     expect(result).toBeUndefined();
   });
@@ -40,7 +44,11 @@ describe("storybookMockServerActions plugin", () => {
     // Arrange
     const code = `'use server';\nexport async function createTodo(formData) { return { ok: true }; }`;
     // Act
-    const result = await callTransform(storybookMockServerActions(), code, "/project/src/actions/todo.ts");
+    const result = await callTransform(
+      storybookMockServerActions(),
+      code,
+      "/project/src/actions/todo.ts",
+    );
     // Assert
     expect(result).toBeDefined();
     const output = typeof result === "string" ? result : result?.code;
@@ -59,7 +67,11 @@ describe("storybookMockServerActions plugin", () => {
       "};",
     ].join("\n");
     // Act
-    const result = await callTransform(storybookMockServerActions(), code, "/project/src/actions/api.ts");
+    const result = await callTransform(
+      storybookMockServerActions(),
+      code,
+      "/project/src/actions/api.ts",
+    );
     // Assert
     expect(result).toBeDefined();
     const output = typeof result === "string" ? result : result?.code;
@@ -83,7 +95,11 @@ describe("storybookMockServerActions plugin", () => {
     // Arrange
     const code = `'use server';\nexport function broken( { return 1; }`;
     // Act
-    const result = await callTransform(storybookMockServerActions(), code, "/project/src/actions/broken.ts");
+    const result = await callTransform(
+      storybookMockServerActions(),
+      code,
+      "/project/src/actions/broken.ts",
+    );
     // Assert
     expect(result).toBeUndefined();
   });

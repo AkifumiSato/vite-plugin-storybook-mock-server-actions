@@ -51,7 +51,9 @@ function isFunctionLike(node: AnyNode): boolean {
 }
 
 function hasOwnUseServerDirective(fn: AnyNode): boolean {
-  return fn.body?.type === "BlockStatement" && hasLeadingDirective(fn.body.body, USE_SERVER_DIRECTIVE);
+  return (
+    fn.body?.type === "BlockStatement" && hasLeadingDirective(fn.body.body, USE_SERVER_DIRECTIVE)
+  );
 }
 
 function keyText(code: string, key: AnyNode): string | undefined {
@@ -69,7 +71,10 @@ interface AncestorFrame {
   node: AnyNode;
 }
 
-function findEnclosingBindingName(ancestors: AncestorFrame[], fromIndex: number): string | undefined {
+function findEnclosingBindingName(
+  ancestors: AncestorFrame[],
+  fromIndex: number,
+): string | undefined {
   // Walk upward looking for `const NAME = <object/class expression>` to produce
   // readable ids like `api.create`. Best-effort only — falls back to undefined.
   for (let i = fromIndex; i >= 0; i--) {
@@ -77,7 +82,10 @@ function findEnclosingBindingName(ancestors: AncestorFrame[], fromIndex: number)
     if (node?.type === "VariableDeclarator" && node.id?.type === "Identifier") {
       return node.id.name;
     }
-    if ((node?.type === "ClassDeclaration" || node?.type === "ClassExpression") && node.id?.type === "Identifier") {
+    if (
+      (node?.type === "ClassDeclaration" || node?.type === "ClassExpression") &&
+      node.id?.type === "Identifier"
+    ) {
       return node.id.name;
     }
     // Stop walking once we leave the immediate container chain (object/class body).
