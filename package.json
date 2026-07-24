@@ -1,6 +1,6 @@
 {
   "name": "@akfm/vite-plugin-storybook-mock-server-functions",
-  "version": "0.0.0-beta0",
+  "version": "0.0.0",
   "description": "Vite plugin that replaces Next.js Server Actions (\"use server\") with Storybook fn() mocks.",
   "keywords": [
     "next.js",
