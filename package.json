@@ -10,7 +10,7 @@
   ],
   "license": "MIT",
   "author": "akfm",
-  "repository": "https://github.com/AkifumiSato/vite-plugin-storybook-mock-server-actions",
+  "repository": "https://github.com/AkifumiSato/vite-plugin-storybook-mock-server-functions",
   "files": [
     "dist"
   ],
