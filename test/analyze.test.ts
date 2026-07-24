@@ -254,6 +254,26 @@ export async function createTodo() {
     expect(targets[0]).toMatchObject({ kind: "declaration", name: "createTodo", exported: true });
   });
 
+  test("detects a function-level directive on a plain exported function declaration without a module-level directive", () => {
+    // Arrange
+    const code = `export async function createTodo(formData) {\n  'use server';\n  return 1;\n}\n\nfunction helper() {\n  return 2;\n}`;
+    // Act
+    const targets = analyze(code, "actions/todo.ts");
+    // Assert
+    expect(targets).toHaveLength(1);
+    expect(targets[0]).toMatchObject({ kind: "declaration", name: "createTodo", exported: true });
+  });
+
+  test("detects a function-level directive on a non-exported function declaration", () => {
+    // Arrange
+    const code = `async function createTodo(formData) {\n  'use server';\n  return 1;\n}`;
+    // Act
+    const targets = analyze(code, "actions/todo.ts");
+    // Assert
+    expect(targets).toHaveLength(1);
+    expect(targets[0]).toMatchObject({ kind: "declaration", name: "createTodo", exported: false });
+  });
+
   test("detects a function-level directive on a default export even without a module-level directive", () => {
     // Arrange
     const code = `export default async function() {\n  'use server';\n  return 1;\n}`;
